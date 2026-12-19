@@ -1,31 +1,34 @@
 {
-    "name": "naplink-docs",
-    "version": "1.0.0",
-    "description": "NapLink SDK 文档网站",
-    "type": "module",
-    "scripts": {
-        "dev": "vitepress dev docs",
-        "dev:host": "vitepress dev docs --host",
-        "build": "vitepress build docs",
-        "preview": "vitepress preview docs"
-    },
-    "devDependencies": {
-        "@types/node": "^25.0.1",
-        "vitepress": "^1.0.0",
-        "vue": "^3.4.0"
-    },
-    "keywords": [
-        "naplink",
-        "napcat",
-        "onebot",
-        "documentation"
-    ],
-    "license": "MIT",
-    "packageManager": "bun@1.5.0",
-    "engines": {
-        "bun": ">=1.4.0"
-    },
-    "trustedDependencies": [
-        "esbuild"
-    ]
+  "name": "naplink-docs",
+  "version": "1.0.0",
+  "description": "NapLink SDK 文档网站",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "dev:host": "vitepress dev docs --host",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "lint": "bun lint --max-warnings=0",
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.1",
+    "vitepress": "^1.0.0",
+    "vue": "^3.4.0"
+  },
+  "keywords": [
+    "naplink",
+    "napcat",
+    "onebot",
+    "documentation"
+  ],
+  "license": "MIT",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "trustedDependencies": [
+    "esbuild"
+  ]
 }

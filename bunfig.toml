@@ -1,2 +1,9 @@
 [run]
 bun = true
+
+[lint.rules]
+"bun/format" = "error"
+
+[fmt]
+singleQuote = true
+
