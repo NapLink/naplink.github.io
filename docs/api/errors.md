@@ -120,8 +120,8 @@ class ApiTimeoutError extends NapLinkError {
 
 ```typescript
 {
-  method: string;   // API方法名
-  timeout: number;  // 超时时间(ms)
+  method: string; // API方法名
+  timeout: number; // 超时时间(ms)
 }
 ```
 
@@ -149,7 +149,7 @@ class ApiError extends NapLinkError {
     method: string,
     retcode: number,
     message: string,
-    wording?: string
+    wording?: string,
   );
 }
 ```
@@ -188,7 +188,7 @@ try {
     console.error('API错误');
     console.error('返回码:', error.details.retcode);
     console.error('消息:', error.details.message);
-    
+
     if (error.details.retcode === 100) {
       console.error('参数错误');
     }
@@ -214,7 +214,7 @@ class MaxReconnectAttemptsError extends NapLinkError {
 
 ```typescript
 {
-  attempts: number;  // 重连次数
+  attempts: number; // 重连次数
 }
 ```
 
@@ -247,8 +247,8 @@ class ConnectionClosedError extends NapLinkError {
 
 ```typescript
 {
-  code: number;     // 关闭代码
-  reason: string;   // 关闭原因
+  code: number; // 关闭代码
+  reason: string; // 关闭原因
 }
 ```
 
@@ -262,7 +262,7 @@ class ConnectionClosedError extends NapLinkError {
 
 ```typescript
 try {
-  await client.sendMessage({ /* ... */ });
+  await client.sendMessage({/* ... */});
 } catch (error) {
   if (error instanceof ConnectionClosedError) {
     console.error('连接已关闭');
@@ -290,8 +290,8 @@ class InvalidConfigError extends NapLinkError {
 
 ```typescript
 {
-  field: string;    // 配置字段
-  reason: string;   // 错误原因
+  field: string; // 配置字段
+  reason: string; // 错误原因
 }
 ```
 
@@ -301,7 +301,7 @@ class InvalidConfigError extends NapLinkError {
 try {
   const client = new NapLink({
     connection: {
-      url: '',  // 空URL
+      url: '', // 空URL
     },
   });
 } catch (error) {

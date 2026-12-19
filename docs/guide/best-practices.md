@@ -51,6 +51,7 @@ export const CONFIG = {
 ```
 
 `.env` 文件：
+
 ```
 NAPCAT_URL=ws://localhost:3001
 NAPCAT_TOKEN=your_token
@@ -121,7 +122,7 @@ export function setupErrorHandling() {
     console.error('未捕获的异常:', error);
     // 记录日志但不退出
   });
-  
+
   process.on('unhandledRejection', (reason) => {
     console.error('未处理的 Promise 拒绝:', reason);
   });
@@ -151,18 +152,18 @@ export const logger = winston.createLogger({
   level: process.env.LOG_LEVEL || 'info',
   format: winston.format.combine(
     winston.format.timestamp(),
-    winston.format.json()
+    winston.format.json(),
   ),
   transports: [
     new winston.transports.Console({
       format: winston.format.simple(),
     }),
-    new winston.transports.File({ 
-      filename: 'logs/error.log', 
-      level: 'error' 
+    new winston.transports.File({
+      filename: 'logs/error.log',
+      level: 'error',
     }),
-    new winston.transports.File({ 
-      filename: 'logs/combined.log' 
+    new winston.transports.File({
+      filename: 'logs/combined.log',
     }),
   ],
 });
@@ -184,14 +185,14 @@ client.on('message', (data) => {
   if (processedMessages.has(data.message_id)) {
     return; // 已处理过
   }
-  
+
   processedMessages.add(data.message_id);
-  
+
   // 定期清理
   if (processedMessages.size > 10000) {
     processedMessages.clear();
   }
-  
+
   // 处理消息...
 });
 ```
@@ -201,18 +202,18 @@ client.on('message', (data) => {
 ```typescript
 class RateLimiter {
   private requests: Map<string, number[]> = new Map();
-  
+
   canProcess(userId: string, maxRequests = 5, windowMs = 60000): boolean {
     const now = Date.now();
     const userRequests = this.requests.get(userId) || [];
-    
+
     // 清理过期记录
-    const validRequests = userRequests.filter(time => now - time < windowMs);
-    
+    const validRequests = userRequests.filter((time) => now - time < windowMs);
+
     if (validRequests.length >= maxRequests) {
       return false;
     }
-    
+
     validRequests.push(now);
     this.requests.set(userId, validRequests);
     return true;
@@ -226,7 +227,7 @@ client.on('message.group', async (data) => {
     await client.sendGroupMessage(data.group_id, '请求太频繁');
     return;
   }
-  
+
   // 处理消息...
 });
 ```
@@ -236,23 +237,23 @@ client.on('message.group', async (data) => {
 ```typescript
 class Cache<T> {
   private cache = new Map<string, { value: T; expires: number }>();
-  
+
   set(key: string, value: T, ttl = 300000) {
     this.cache.set(key, {
       value,
       expires: Date.now() + ttl,
     });
   }
-  
+
   get(key: string): T | null {
     const item = this.cache.get(key);
     if (!item) return null;
-    
+
     if (Date.now() > item.expires) {
       this.cache.delete(key);
       return null;
     }
-    
+
     return item.value;
   }
 }
@@ -262,7 +263,7 @@ const groupCache = new Cache<any>();
 async function getGroupInfo(groupId: string) {
   const cached = groupCache.get(groupId);
   if (cached) return cached;
-  
+
   const info = await client.getGroupInfo(groupId);
   groupCache.set(groupId, info);
   return info;
@@ -299,7 +300,7 @@ client.on('message.group', async (data) => {
       await client.sendGroupMessage(data.group_id, '权限不足');
       return;
     }
-    
+
     // 执行管理命令...
   }
 });
@@ -342,17 +343,19 @@ CMD ["bun", "dist/index.js"]
 
 ```json
 {
-  "apps": [{
-    "name": "naplink-bot",
-    "script": "dist/index.js",
-    "instances": 1,
-    "autorestart": true,
-    "watch": false,
-    "max_memory_restart": "1G",
-    "env": {
-      "NODE_ENV": "production"
+  "apps": [
+    {
+      "name": "naplink-bot",
+      "script": "dist/index.js",
+      "instances": 1,
+      "autorestart": true,
+      "watch": false,
+      "max_memory_restart": "1G",
+      "env": {
+        "NODE_ENV": "production"
+      }
     }
-  }]
+  ]
 }
 ```
 

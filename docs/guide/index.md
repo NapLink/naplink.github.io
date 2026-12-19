@@ -43,15 +43,16 @@ const client = new NapLink({
     enabled: true,
     maxAttempts: 10,
     backoff: {
-      initial: 1000,    // 1秒
-      max: 60000,       // 最多60秒
-      multiplier: 2,    // 每次翻倍
+      initial: 1000, // 1秒
+      max: 60000, // 最多60秒
+      multiplier: 2, // 每次翻倍
     },
   },
 });
 ```
 
 连接断开后，NapLink 会自动：
+
 1. 第1次重连: 1秒后
 2. 第2次重连: 2秒后
 3. 第3次重连: 4秒后
@@ -64,11 +65,11 @@ const client = new NapLink({
 ```typescript
 const client = new NapLink({
   connection: {
-    timeout: 30000,  // 连接超时30秒
+    timeout: 30000, // 连接超时30秒
   },
   api: {
-    timeout: 10000,  // API超时10秒
-    retries: 3,      // 失败重试3次
+    timeout: 10000, // API超时10秒
+    retries: 3, // 失败重试3次
   },
 });
 ```
@@ -80,7 +81,7 @@ const client = new NapLink({
 ```typescript
 const client = new NapLink({
   logging: {
-    level: 'debug',  // debug | info | warn | error | off
+    level: 'debug', // debug | info | warn | error | off
   },
 });
 ```

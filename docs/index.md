@@ -17,23 +17,23 @@ features:
   - icon: 🚀
     title: 现代化设计
     details: 使用最新的 TypeScript 和 ES2022 特性，提供一流的开发体验
-  
+
   - icon: 🔐
     title: 类型安全
     details: 完整的 TypeScript 类型定义，编译时捕获错误
-  
+
   - icon: 🔄
     title: 智能重连
     details: 内置指数退避重连机制，自动处理网络波动
-  
+
   - icon: ⏱️
     title: 超时控制
     details: API 调用和连接超时保护，避免永久挂起
-  
+
   - icon: 📊
     title: 完善的日志
     details: 分级日志系统，支持自定义 logger，易于调试
-  
+
   - icon: 💪
     title: 稳定可靠
     details: 自动心跳检测和故障恢复，确保连接稳定
@@ -42,6 +42,7 @@ features:
 ## 快速开始
 
 ::: code-group
+
 ```bash [bun]
 bun add naplink
 ```
@@ -57,6 +58,7 @@ pnpm add naplink
 ```bash [yarn]
 yarn add naplink
 ```
+
 :::
 
 ```typescript

@@ -27,6 +27,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.getLoginInfo()`
 
 **返回**:
+
 ```typescript
 {
   user_id: number;
@@ -41,6 +42,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.getStatus()`
 
 **返回**:
+
 ```typescript
 {
   online: boolean;
@@ -57,6 +59,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.sendMessage(params)`
 
 **参数**:
+
 ```typescript
 {
   message_type?: 'private' | 'group';
@@ -68,6 +71,7 @@ NapLink实现了OneBot 11的所有核心API。
 ```
 
 **返回**:
+
 ```typescript
 {
   message_id: number;
@@ -81,6 +85,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.sendPrivateMessage(userId, message)`
 
 **参数**:
+
 - `user_id` - 用户QQ号
 - `message` - 消息内容
 
@@ -91,6 +96,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.sendGroupMessage(groupId, message)`
 
 **参数**:
+
 - `group_id` - 群号
 - `message` - 消息内容
 
@@ -101,6 +107,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.sendGroupForwardMessage(groupId, messages)`
 
 **参数**:
+
 - `group_id` - 群号
 - `messages` - 消息节点数组
 
@@ -113,6 +120,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.getMessage(messageId)`
 
 **参数**:
+
 - `message_id` - 消息ID
 
 **返回**: 消息对象
@@ -124,6 +132,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.deleteMessage(messageId)`
 
 **参数**:
+
 - `message_id` - 消息ID
 
 ### get_forward_msg
@@ -133,6 +142,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.getForwardMessage(id)`
 
 **参数**:
+
 - `id` - 转发消息ID
 
 ### set_essence_msg / delete_essence_msg
@@ -140,10 +150,12 @@ NapLink实现了OneBot 11的所有核心API。
 设置/移除精华消息。
 
 **方法**:
+
 - `client.setEssenceMessage(messageId)`
 - `client.deleteEssenceMessage(messageId)`
 
 **参数**:
+
 - `message_id` - 消息ID
 
 ### get_essence_msg_list
@@ -153,6 +165,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.getEssenceMessageList(groupId)`
 
 **参数**:
+
 - `group_id` - 群号
 
 ### mark_msg_as_read
@@ -162,6 +175,7 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.markMessageAsRead(messageId)`
 
 **参数**:
+
 - `message_id` - 消息ID
 
 ### mark_group_msg_as_read / mark_private_msg_as_read / _mark_all_as_read
@@ -169,6 +183,7 @@ NapLink实现了OneBot 11的所有核心API。
 标记群/私聊/全量消息已读（NapCat 扩展）。
 
 **方法**:
+
 - `client.markGroupMsgAsRead(groupId)`
 - `client.markPrivateMsgAsRead(userId)`
 - `client.markAllMsgAsRead()`
@@ -178,10 +193,12 @@ NapLink实现了OneBot 11的所有核心API。
 获取群/好友消息历史（NapCat 扩展）。
 
 **方法**:
+
 - `client.getGroupMsgHistory(params)`
 - `client.getFriendMsgHistory(params)`
 
 **参数（示例）**:
+
 ```typescript
 // 群消息历史
 {
@@ -205,6 +222,7 @@ NapLink实现了OneBot 11的所有核心API。
 戳一戳（NapCat 扩展）。
 
 **方法**:
+
 - `client.sendGroupPoke(groupId, userId)`
 - `client.sendFriendPoke(userId)`
 - `client.sendPoke(targetId, groupId?)`
@@ -218,13 +236,14 @@ NapLink实现了OneBot 11的所有核心API。
 **方法**: `client.getGroupList()`
 
 **返回**:
+
 ```typescript
 Array<{
   group_id: number;
   group_name: string;
   member_count: number;
   max_member_count: number;
-}>
+}>;
 ```
 
 ### get_group_info
@@ -234,10 +253,12 @@ Array<{
 **方法**: `client.getGroupInfo(groupId, noCache?)`
 
 **参数**:
+
 - `group_id` - 群号
 - `no_cache` - 是否不使用缓存
 
 **返回**:
+
 ```typescript
 {
   group_id: number;
@@ -254,6 +275,7 @@ Array<{
 **方法**: `client.getGroupMemberList(groupId)`
 
 **参数**:
+
 - `group_id` - 群号
 
 **返回**: 群成员数组
@@ -265,11 +287,13 @@ Array<{
 **方法**: `client.getGroupMemberInfo(groupId, userId, noCache?)`
 
 **参数**:
+
 - `group_id` - 群号
 - `user_id` - 用户QQ号
 - `no_cache` - 是否不使用缓存
 
 **返回**:
+
 ```typescript
 {
   user_id: number;
@@ -286,6 +310,7 @@ Array<{
 禁言成员或全员禁言。
 
 **方法**:
+
 - `client.setGroupBan(groupId, userId, duration?)` // 默认 30 分钟
 - `client.unsetGroupBan(groupId, userId)` // 等价 duration=0
 - `client.setGroupWholeBan(groupId, enable?)`
@@ -295,6 +320,7 @@ Array<{
 设置管理员、名片、群名、头衔。
 
 **方法**:
+
 - `client.setGroupAdmin(groupId, userId, enable?)`
 - `client.setGroupCard(groupId, userId, card)`
 - `client.setGroupName(groupId, name)`
@@ -311,6 +337,7 @@ Array<{
 踢人、退群、匿名禁言。
 
 **方法**:
+
 - `client.setGroupKick(groupId, userId, rejectAddRequest?)`
 - `client.setGroupLeave(groupId, isDismiss?)`
 - `client.setGroupAnonymousBan(groupId, anonymousFlag, duration?)` // 默认 30 分钟
@@ -334,6 +361,7 @@ Array<{
 **方法**: `client.getGroupHonorInfo(groupId, type)`
 
 **参数**:
+
 - `type` - `all | talkative | performer | legend | strong_newbie | emotion`
 
 ## 好友管理
@@ -345,12 +373,13 @@ Array<{
 **方法**: `client.getFriendList()`
 
 **返回**:
+
 ```typescript
 Array<{
   user_id: number;
   nickname: string;
   remark: string;
-}>
+}>;
 ```
 
 ### send_like
@@ -368,9 +397,11 @@ Array<{
 **方法**: `client.getImage(file)`
 
 **参数**:
+
 - `file` - 文件ID
 
 **返回**:
+
 ```typescript
 {
   file: string;
@@ -385,10 +416,12 @@ Array<{
 **方法**: `client.getRecord(file, outFormat?)`
 
 **参数**:
+
 - `file` - 文件ID
 - `out_format` - 输出格式（如'mp3'）
 
 **返回**:
+
 ```typescript
 {
   file: string;
@@ -402,9 +435,11 @@ Array<{
 **方法**: `client.getFile(file)`
 
 **参数**:
+
 - `file` - 文件ID
 
 **返回**:
+
 ```typescript
 {
   file: string;
@@ -417,10 +452,12 @@ Array<{
 上传文件到群/私聊，支持本地路径、`Buffer`/`Uint8Array` 或可读流。
 
 **方法**:
+
 - `client.uploadGroupFile(groupId, file, name, folder?, uploadFile?)`
 - `client.uploadPrivateFile(userId, file, name, uploadFile?)`
 
 **参数**:
+
 - `file` 支持本地路径
 
 ### upload_file_stream / get_upload_stream_status
@@ -428,10 +465,12 @@ Array<{
 NapCat Stream API 分片上传/状态查询（支持断点续传）。
 
 **方法**:
+
 - `client.uploadFileStream(file, options?)`
 - `client.getUploadStreamStatus(streamId)`
 
 **可选参数**:
+
 - `streamId` 自定义流 ID（续传用）
 - `chunkSize` 分片大小，默认 256KB
 - `expectedSha256` 期望 SHA256
@@ -445,6 +484,7 @@ NapCat Stream API 分片上传/状态查询（支持断点续传）。
 NapCat Stream API 流式下载（分片通过 WebSocket 返回）。
 
 **方法**:
+
 - `client.downloadFileStream(fileId, options?)`
 - `client.downloadFileStreamToFile(fileId, options?)`
 - `client.downloadFileImageStream(fileId, options?)`
@@ -463,6 +503,7 @@ NapCat Stream API 流式下载（分片通过 WebSocket 返回）。
 用于排障、能力探测和运行状态确认：
 
 **方法**:
+
 - `client.getOnlineClients(noCache?)`
 - `client.canSendImage()` / `client.canSendRecord()`
 - `client.getCookies(domain)` / `client.getCsrfToken()` / `client.getCredentials(domain)`
@@ -499,7 +540,9 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 ```typescript
 {
   type: 'text';
-  data: { text: string };
+  data: {
+    text: string;
+  }
 }
 ```
 
@@ -508,7 +551,9 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 ```typescript
 {
   type: 'at';
-  data: { qq: string | 'all' };
+  data: {
+    qq: string | 'all';
+  }
 }
 ```
 
@@ -517,7 +562,9 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 ```typescript
 {
   type: 'reply';
-  data: { id: string };
+  data: {
+    id: string;
+  }
 }
 ```
 
@@ -526,7 +573,9 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 ```typescript
 {
   type: 'face';
-  data: { id: string };
+  data: {
+    id: string;
+  }
 }
 ```
 
@@ -560,7 +609,9 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 ```typescript
 {
   type: 'record';
-  data: { file: string };
+  data: {
+    file: string;
+  }
 }
 ```
 
@@ -569,7 +620,9 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 ```typescript
 {
   type: 'video';
-  data: { file: string };
+  data: {
+    file: string;
+  }
 }
 ```
 
@@ -578,7 +631,9 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 ```typescript
 {
   type: 'json';
-  data: { data: string };
+  data: {
+    data: string;
+  }
 }
 ```
 
@@ -587,7 +642,9 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 ```typescript
 {
   type: 'xml';
-  data: { data: string };
+  data: {
+    data: string;
+  }
 }
 ```
 
@@ -596,7 +653,9 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 ```typescript
 {
   type: 'markdown';
-  data: { content: string };
+  data: {
+    content: string;
+  }
 }
 ```
 
@@ -628,6 +687,7 @@ const result = await client.callApi('api_name', {
 处理好友/群请求或邀请。
 
 **方法**:
+
 - `client.handleFriendRequest(flag, approve?, remark?)`
 - `client.handleGroupRequest(flag, subType, approve?, reason?)`
 

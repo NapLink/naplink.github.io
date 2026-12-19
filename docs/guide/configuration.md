@@ -22,11 +22,12 @@ const client = new NapLink({
 const client = new NapLink({
   // 连接配置（必需）
   connection: {
-    url: 'ws://localhost:3001',      // WebSocket 服务器地址
-    token: 'your_token',              // 访问令牌（可选）
-    timeout: 30000,                   // 连接超时（毫秒，默认30秒）
-    pingInterval: 30000,              // 心跳间隔（毫秒，0表示禁用，默认30秒）
-    heartbeatAction: {                // 可选：自定义心跳 action，默认 get_status
+    url: 'ws://localhost:3001', // WebSocket 服务器地址
+    token: 'your_token', // 访问令牌（可选）
+    timeout: 30000, // 连接超时（毫秒，默认30秒）
+    pingInterval: 30000, // 心跳间隔（毫秒，0表示禁用，默认30秒）
+    heartbeatAction: {
+      // 可选：自定义心跳 action，默认 get_status
       action: 'get_status',
       params: {},
     },
@@ -34,25 +35,25 @@ const client = new NapLink({
 
   // 重连配置（可选）
   reconnect: {
-    enabled: true,                    // 是否启用自动重连（默认true）
-    maxAttempts: 10,                  // 最大重连次数（默认10）
+    enabled: true, // 是否启用自动重连（默认true）
+    maxAttempts: 10, // 最大重连次数（默认10）
     backoff: {
-      initial: 1000,                  // 初始延迟（毫秒，默认1秒）
-      max: 60000,                     // 最大延迟（毫秒，默认60秒）
-      multiplier: 2,                  // 退避倍数（默认2）
+      initial: 1000, // 初始延迟（毫秒，默认1秒）
+      max: 60000, // 最大延迟（毫秒，默认60秒）
+      multiplier: 2, // 退避倍数（默认2）
     },
   },
 
   // 日志配置（可选）
   logging: {
-    level: 'info',                    // 日志等级（默认info）
-    logger: customLogger,             // 自定义 logger（可选）
+    level: 'info', // 日志等级（默认info）
+    logger: customLogger, // 自定义 logger（可选）
   },
 
   // API配置（可选）
   api: {
-    timeout: 30000,                   // API 调用超时（毫秒，默认30秒）
-    retries: 3,                       // 失败重试次数（默认3）
+    timeout: 30000, // API 调用超时（毫秒，默认30秒）
+    retries: 3, // 失败重试次数（默认3）
   },
 });
 ```
@@ -62,6 +63,7 @@ const client = new NapLink({
 ### 连接配置
 
 #### url
+
 - **类型**: `string`
 - **必需**: 是
 - **说明**: NapCat WebSocket 服务器地址
@@ -75,6 +77,7 @@ connection: {
 ```
 
 #### token
+
 - **类型**: `string`
 - **必需**: 否
 - **说明**: 访问令牌，如果 NapCat 配置了 token 认证
@@ -87,6 +90,7 @@ connection: {
 ```
 
 #### timeout
+
 - **类型**: `number`
 - **必需**: 否
 - **默认**: `30000`（30秒）
@@ -100,6 +104,7 @@ connection: {
 ```
 
 #### pingInterval
+
 - **类型**: `number`
 - **必需**: 否
 - **默认**: `30000`（30秒）
@@ -113,6 +118,7 @@ connection: {
 ```
 
 #### heartbeatAction
+
 - **类型**: `{ action: string; params?: Record<string, any> }`
 - **默认**: `{ action: 'get_status', params: {} }`
 - **说明**: 自定义心跳请求的 Action/参数。服务端若不支持 `get_status`，可改为自定义的 ping 方法。
@@ -127,6 +133,7 @@ connection: {
 ### 重连配置
 
 #### enabled
+
 - **类型**: `boolean`
 - **默认**: `true`
 - **说明**: 是否启用自动重连
@@ -138,6 +145,7 @@ reconnect: {
 ```
 
 #### maxAttempts
+
 - **类型**: `number`
 - **默认**: `10`
 - **说明**: 最大重连次数
@@ -150,10 +158,12 @@ reconnect: {
 ```
 
 #### backoff
+
 - **类型**: `object`
 - **说明**: 指数退避配置
 
 **工作原理**：
+
 1. 第1次重连：`initial` 毫秒后
 2. 第2次重连：`initial * multiplier` 毫秒后
 3. 第3次重连：`initial * multiplier²` 毫秒后
@@ -172,6 +182,7 @@ reconnect: {
 ### 日志配置
 
 #### level
+
 - **类型**: `'debug' | 'info' | 'warn' | 'error' | 'off'`
 - **默认**: `'info'`
 - **说明**: 日志输出等级
@@ -183,6 +194,7 @@ logging: {
 ```
 
 #### logger
+
 - **类型**: `Logger`
 - **必需**: 否
 - **说明**: 自定义 logger 实现
@@ -192,6 +204,7 @@ logging: {
 ### API 配置
 
 #### timeout
+
 - **类型**: `number`
 - **默认**: `30000`（30秒）
 - **说明**: API 调用超时时间
@@ -203,6 +216,7 @@ api: {
 ```
 
 #### retries
+
 - **类型**: `number`
 - **默认**: `3`
 - **说明**: API 调用失败时的重试次数
@@ -223,10 +237,10 @@ const client = new NapLink({
     url: 'ws://localhost:3001',
   },
   logging: {
-    level: 'debug',  // 详细日志
+    level: 'debug', // 详细日志
   },
   reconnect: {
-    enabled: false,  // 开发时手动重连
+    enabled: false, // 开发时手动重连
   },
 });
 ```
@@ -241,7 +255,7 @@ const client = new NapLink({
     timeout: 60000,
   },
   logging: {
-    level: 'warn',  // 只记录警告和错误
+    level: 'warn', // 只记录警告和错误
   },
   reconnect: {
     enabled: true,
@@ -253,7 +267,7 @@ const client = new NapLink({
     },
   },
   api: {
-    timeout: 15000,  // 生产环境可能网络较慢
+    timeout: 15000, // 生产环境可能网络较慢
     retries: 5,
   },
 });
@@ -265,11 +279,11 @@ const client = new NapLink({
 const client = new NapLink({
   connection: {
     url: 'ws://napcat-server:3001',
-    pingInterval: 10000,  // 频繁心跳检测
+    pingInterval: 10000, // 频繁心跳检测
   },
   reconnect: {
     enabled: true,
-    maxAttempts: Infinity,  // 无限重连
+    maxAttempts: Infinity, // 无限重连
     backoff: {
       initial: 1000,
       max: 30000,
@@ -322,6 +336,7 @@ const client = new NapLink({
 ```
 
 `.env` 文件示例：
+
 ```
 NAPCAT_WS_URL=ws://your-server.com:3001
 NAPCAT_TOKEN=your_secret_token

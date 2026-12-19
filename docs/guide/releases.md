@@ -10,16 +10,20 @@
 ### 主要更新
 
 #### 1) 表情回应 (Emoji)
+
 - **获取所有回应**: `getEmojiLikes()` 获取消息的完整表情回应列表。
 - **分页获取详情**: `fetchEmojiLike()` 支持 `cookie` 参数，适配了上游的分页逻辑。
 
 #### 2) 文件上传增强
+
 - **上传控制**: `uploadGroupFile` / `uploadPrivateFile` 新增 `upload_file` 参数（默认 `true`）。允许仅发送文件信息而不实际上传文件内容（适配高级文件操作需求）。
 
 #### 3) 安全性
+
 - **灰条事件**: 新增 `ob11_group_gray_tip` 事件 (`notice.notify.gray_tip`)，用于监听群组封禁、解封等系统灰条提示。
 
 #### 4) 其他
+
 - **文档修正**: 修复了 NPM 徽章链接，明确了 TypeScript/JavaScript 语言支持。
 - **类型完善**: 完善了 `NoticeEvent` 等类型定义。
 
@@ -74,4 +78,3 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 
 - GitHub Release：<https://github.com/NapLink/NapLink/releases/tag/v0.0.1>
 - Tag：`v0.0.1`
-

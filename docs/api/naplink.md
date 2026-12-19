@@ -9,9 +9,11 @@ NapLink 主客户端类的完整API参考。
 创建新的NapLink客户端实例。
 
 **参数**：
+
 - `config` - [`PartialNapLinkConfig`](/api/config) 配置对象
 
 **示例**：
+
 ```typescript
 import { NapLink } from 'naplink';
 
@@ -102,6 +104,7 @@ console.log(status.online);
 发送消息（通用方法）。
 
 **参数**：
+
 ```typescript
 {
   message_type?: 'private' | 'group';
@@ -127,6 +130,7 @@ await client.sendMessage({
 发送私聊消息。
 
 **参数**：
+
 - `userId` - `number | string` 用户QQ号
 - `message` - `any` 消息内容
 
@@ -147,6 +151,7 @@ await client.sendPrivateMessage('12345', [
 发送群消息。
 
 **参数**：
+
 - `groupId` - `number | string` 群号
 - `message` - `any` 消息内容
 
@@ -161,6 +166,7 @@ await client.sendGroupMessage('123456', '你好');
 发送合并转发消息。
 
 **参数**：
+
 - `groupId` - `number | string` 群号
 - `messages` - `any[]` 消息列表
 
@@ -186,6 +192,7 @@ await client.sendGroupForwardMessage('123456', [
 获取消息详情。
 
 **参数**：
+
 - `messageId` - `number | string` 消息ID
 
 **返回**: `Promise&lt;Message&gt;`
@@ -199,6 +206,7 @@ const msg = await client.getMessage('123456');
 撤回消息。
 
 **参数**：
+
 - `messageId` - `number | string` 消息ID
 
 **返回**: `Promise&lt;any&gt;`
@@ -221,6 +229,7 @@ await client.deleteEssenceMessage('123456');
 获取合并转发消息内容。
 
 **参数**：
+
 - `id` - `string` 转发消息ID
 
 **返回**: `Promise&lt;any&gt;`
@@ -296,8 +305,8 @@ const friendHistory = await client.getFriendMsgHistory({
 ```typescript
 await client.sendGroupPoke('123456', '654321');
 await client.sendFriendPoke('654321');
-await client.sendPoke('654321');              // 私聊
-await client.sendPoke('654321', '123456');    // 群内
+await client.sendPoke('654321'); // 私聊
+await client.sendPoke('654321', '123456'); // 群内
 ```
 
 ## 群组管理API
@@ -320,6 +329,7 @@ for (const group of groups) {
 获取群信息。
 
 **参数**：
+
 - `groupId` - `number | string` 群号
 - `noCache` - `boolean` 是否不使用缓存（默认false）
 
@@ -335,6 +345,7 @@ const freshInfo = await client.getGroupInfo('123456', true);
 获取群成员列表。
 
 **参数**：
+
 - `groupId` - `number | string` 群号
 
 **返回**: `Promise&lt;GroupMember[]&gt;`
@@ -348,6 +359,7 @@ const members = await client.getGroupMemberList('123456');
 获取群成员信息。
 
 **参数**：
+
 - `groupId` - `number | string` 群号
 - `userId` - `number | string` 用户QQ号
 - `noCache` - `boolean` 是否不使用缓存（默认false）
@@ -507,6 +519,7 @@ const stranger = await client.getStrangerInfo('123456', true);
 获取图片信息。
 
 **参数**：
+
 - `file` - `string` 文件ID
 
 **返回**: `Promise&lt;ImageInfo&gt;`
@@ -521,6 +534,7 @@ console.log(image.url);
 获取语音文件。
 
 **参数**：
+
 - `file` - `string` 文件ID
 - `outFormat` - `string` 输出格式（可选）
 
@@ -536,6 +550,7 @@ const mp3 = await client.getRecord('file_id', 'mp3');
 获取文件信息。
 
 **参数**：
+
 - `file` - `string` 文件ID
 
 **返回**: `Promise&lt;FileInfo&gt;`
@@ -559,6 +574,7 @@ await client.hydrateMessage(messageSegments);
 上传文件到群，支持本地路径、`Buffer`/`Uint8Array` 或可读流。
 
 **参数**：
+
 - `groupId` - `number | string` 群号
 - `file` - `string | Buffer | Stream` 文件
 - `name` - `string` 文件名
@@ -567,7 +583,13 @@ await client.hydrateMessage(messageSegments);
 
 ```typescript
 await client.uploadGroupFile('123456', '/tmp/demo.txt', 'demo.txt');
-await client.uploadGroupFile('123456', '/tmp/demo.txt', 'demo.txt', undefined, false); // 仅发送不上传
+await client.uploadGroupFile(
+  '123456',
+  '/tmp/demo.txt',
+  'demo.txt',
+  undefined,
+  false,
+); // 仅发送不上传
 ```
 
 ### uploadPrivateFile(userId, file, name, uploadFile?)
@@ -575,6 +597,7 @@ await client.uploadGroupFile('123456', '/tmp/demo.txt', 'demo.txt', undefined, f
 上传文件到私聊，支持本地路径、`Buffer`/`Uint8Array` 或可读流。
 
 **参数**：
+
 - `userId` - `number | string` 用户QQ号
 - `file` - `string | Buffer | Stream` 文件
 - `name` - `string` 文件名
@@ -589,6 +612,7 @@ await client.uploadPrivateFile('654321', '/tmp/demo.txt', 'demo.txt');
 NapCat Stream API 分片上传（支持断点续传）。
 
 **参数（options 部分可选）**：
+
 - `streamId`：自定义流 ID，用于续传
 - `chunkSize`：分片大小，默认 256KB
 - `expectedSha256`：期望的 SHA256 校验
@@ -632,7 +656,10 @@ if (missing?.length) {
       filename: 'large.bin',
     });
   }
-  await client.callApi('upload_file_stream', { stream_id: 'custom-id', is_complete: true });
+  await client.callApi('upload_file_stream', {
+    stream_id: 'custom-id',
+    is_complete: true,
+  });
 }
 ```
 
@@ -657,7 +684,9 @@ await result;
 流式下载并写入本地临时文件（推荐）。
 
 ```typescript
-const { path, info } = await client.downloadFileStreamToFile('file_id', { filename: 'demo.bin' });
+const { path, info } = await client.downloadFileStreamToFile('file_id', {
+  filename: 'demo.bin',
+});
 console.log(path, info?.file_name, info?.file_size);
 ```
 
@@ -667,7 +696,9 @@ console.log(path, info?.file_name, info?.file_size);
 
 ```typescript
 await client.downloadFileImageStreamToFile('file_id', { filename: 'img.jpg' });
-await client.downloadFileRecordStreamToFile('file_id', 'mp3', { filename: 'audio.mp3' });
+await client.downloadFileRecordStreamToFile('file_id', 'mp3', {
+  filename: 'audio.mp3',
+});
 ```
 
 ### cleanStreamTempFile()
@@ -720,6 +751,7 @@ await client.fetchCustomFace({ count: 20 });
 获取表情回应列表（NapCat 扩展）。
 
 **参数**：
+
 ```typescript
 {
   message_id: string;
@@ -742,6 +774,7 @@ const likes = await client.getEmojiLikes({
 获取表情回应详情（支持翻页）（NapCat 扩展）。
 
 **参数**：
+
 ```typescript
 {
   message_id: string;
@@ -777,9 +810,11 @@ await client.api.raw['.ocr_image']({ image: 'file:///tmp/a.png' });
 调用任意API。
 
 **泛型参数**：
+
 - `T` - 返回值类型（可选）
 
 **参数**：
+
 - `method` - `string` API方法名
 - `params` - `any` 参数（可选）
 

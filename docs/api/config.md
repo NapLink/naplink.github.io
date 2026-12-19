@@ -34,6 +34,7 @@ type PartialNapLinkConfig = {
 ```
 
 **示例**：
+
 ```typescript
 const config: PartialNapLinkConfig = {
   connection: {
@@ -66,7 +67,7 @@ interface ConnectionConfig {
 - **说明**: WebSocket服务器地址
 
 ```typescript
-url: 'ws://localhost:3001'
+url: 'ws://localhost:3001';
 ```
 
 ### token
@@ -76,7 +77,7 @@ url: 'ws://localhost:3001'
 - **说明**: 访问令牌
 
 ```typescript
-token: 'your_access_token'
+token: 'your_access_token';
 ```
 
 ### timeout
@@ -87,7 +88,7 @@ token: 'your_access_token'
 - **说明**: 连接超时时间（毫秒）
 
 ```typescript
-timeout: 60000  // 60秒
+timeout: 60000; // 60秒
 ```
 
 ### pingInterval
@@ -98,7 +99,7 @@ timeout: 60000  // 60秒
 - **说明**: 心跳间隔（毫秒），设为0禁用
 
 ```typescript
-pingInterval: 0  // 禁用心跳
+pingInterval: 0; // 禁用心跳
 ```
 
 ## ReconnectConfig
@@ -161,6 +162,7 @@ interface BackoffConfig {
 - **说明**: 退避倍数
 
 **工作原理**：
+
 ```
 delay = min(initial * multiplier^attempt, max)
 ```
@@ -202,12 +204,21 @@ interface Logger {
 ```
 
 **示例**：
+
 ```typescript
 const customLogger: Logger = {
-  debug(msg, ...meta) { console.debug(msg, ...meta); },
-  info(msg, ...meta) { console.info(msg, ...meta); },
-  warn(msg, ...meta) { console.warn(msg, ...meta); },
-  error(msg, err, ...meta) { console.error(msg, err, ...meta); },
+  debug(msg, ...meta) {
+    console.debug(msg, ...meta);
+  },
+  info(msg, ...meta) {
+    console.info(msg, ...meta);
+  },
+  warn(msg, ...meta) {
+    console.warn(msg, ...meta);
+  },
+  error(msg, err, ...meta) {
+    console.error(msg, err, ...meta);
+  },
 };
 ```
 

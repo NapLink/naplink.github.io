@@ -26,12 +26,14 @@
 负责WebSocket连接的完整生命周期管理。
 
 **职责**：
+
 - WebSocket 连接/断开
 - 连接超时控制
 - 状态管理
 - 错误处理
 
 **状态机**：
+
 ```
 DISCONNECTED → CONNECTING → CONNECTED
               ↓              ↓
@@ -43,11 +45,13 @@ DISCONNECTED → CONNECTING → CONNECTED
 实现指数退避重连策略。
 
 **算法**：
+
 ```
 delay = min(initial * multiplier^attempt, max)
 ```
 
 **示例**：
+
 ```
 尝试1: 1秒后
 尝试2: 2秒后
@@ -62,6 +66,7 @@ delay = min(initial * multiplier^attempt, max)
 定期发送心跳保持连接活跃。
 
 **机制**：
+
 - 定时发送ping
 - 检测pong响应
 - 连续超时触发重连
@@ -71,6 +76,7 @@ delay = min(initial * multiplier^attempt, max)
 管理所有API请求和响应。
 
 **特性**：
+
 - 请求/响应匹配（通过echo）
 - 超时控制
 - 自动重试
@@ -81,6 +87,7 @@ delay = min(initial * multiplier^attempt, max)
 解析和分发OneBot事件。
 
 **流程**：
+
 ```
 原始消息 → 解析 → 路由 → 触发事件
                   ↓
@@ -92,6 +99,7 @@ delay = min(initial * multiplier^attempt, max)
 ### 1. 单一职责
 
 每个类只负责一件事：
+
 - ConnectionManager只管连接
 - ApiClient只管API
 - EventRouter只管事件

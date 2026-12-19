@@ -40,7 +40,7 @@ console.log(status);
 
 ```typescript
 await client.sendMessage({
-  message_type: 'group',  // 或 'private'
+  message_type: 'group', // 或 'private'
   group_id: '123456',
   message: '你好',
 });
@@ -223,7 +223,7 @@ console.log(`群成员数: ${members.length}`);
 ```typescript
 const member = await client.getGroupMemberInfo('group_id', 'user_id');
 console.log(`昵称: ${member.nickname}`);
-console.log(`权限: ${member.role}`);  // owner/admin/member
+console.log(`权限: ${member.role}`); // owner/admin/member
 ```
 
 ### setGroupBan() / setGroupWholeBan()
@@ -329,7 +329,7 @@ const stranger = await client.getStrangerInfo('user_id', true);
 await client.sendGroupPoke('group_id', 'user_id');
 await client.sendFriendPoke('user_id');
 await client.sendPoke('target_id', 'group_id'); // 群内戳一戳
-await client.sendPoke('user_id');               // 私聊戳一戳
+await client.sendPoke('user_id'); // 私聊戳一戳
 ```
 
 ## 文件操作
@@ -340,8 +340,8 @@ await client.sendPoke('user_id');               // 私聊戳一戳
 
 ```typescript
 const image = await client.getImage('file_id');
-console.log(image.file);  // 图片文件路径
-console.log(image.url);   // 图片URL
+console.log(image.file); // 图片文件路径
+console.log(image.url); // 图片URL
 ```
 
 ### getRecord()
@@ -361,8 +361,8 @@ const mp3 = await client.getRecord('file_id', 'mp3');
 
 ```typescript
 const file = await client.getFile('file_id');
-console.log(file.file);  // 文件路径
-console.log(file.url);   // 文件URL
+console.log(file.file); // 文件路径
+console.log(file.url); // 文件URL
 ```
 
 ### uploadGroupFile() / uploadPrivateFile()
@@ -384,11 +384,11 @@ NapCat Stream API 分片上传，支持断点续传。
 ```typescript
 // 分片上传（默认 chunkSize 256KB）
 await client.uploadFileStream('/tmp/large.bin', {
-  streamId: 'custom-id',   // 可选，自定义流ID，便于续传
-  chunkSize: 512 * 1024,   // 可选，默认 256KB
-  fileRetention: 30_000,   // 可选，分片保留时间（毫秒，NapCat 支持时生效）
-  verifyOnly: false,       // 可选，true 时仅校验分片，不写入
-  reset: true,             // 可选，先重置已有流状态
+  streamId: 'custom-id', // 可选，自定义流ID，便于续传
+  chunkSize: 512 * 1024, // 可选，默认 256KB
+  fileRetention: 30_000, // 可选，分片保留时间（毫秒，NapCat 支持时生效）
+  verifyOnly: false, // 可选，true 时仅校验分片，不写入
+  reset: true, // 可选，先重置已有流状态
 });
 
 // 查询流状态（便于续传缺失分片）
@@ -415,7 +415,10 @@ if (missing && missing.length) {
       verify_only: false,
     });
   }
-  await client.callApi('upload_file_stream', { stream_id: 'custom-id', is_complete: true });
+  await client.callApi('upload_file_stream', {
+    stream_id: 'custom-id',
+    is_complete: true,
+  });
 }
 ```
 
@@ -425,12 +428,16 @@ NapCat Stream API 流式下载（分片通过 WebSocket 返回，适合“直链
 
 ```typescript
 // 下载到临时文件（推荐：SDK 自动聚合并写入）
-const { path, info } = await client.downloadFileStreamToFile('file_id', { filename: 'demo.bin' });
+const { path, info } = await client.downloadFileStreamToFile('file_id', {
+  filename: 'demo.bin',
+});
 console.log(path, info?.file_name, info?.file_size);
 
 // 处理图片/语音（语音可指定输出格式）
 await client.downloadFileImageStreamToFile('file_id', { filename: 'img.jpg' });
-await client.downloadFileRecordStreamToFile('file_id', 'mp3', { filename: 'audio.mp3' });
+await client.downloadFileRecordStreamToFile('file_id', 'mp3', {
+  filename: 'audio.mp3',
+});
 
 // 清理 NapCat 侧 stream 临时文件（按需）
 await client.cleanStreamTempFile();
@@ -525,15 +532,13 @@ const groups = await client.getGroupList();
 
 // 并行发送
 await Promise.all(
-  groups.map(group =>
-    client.sendGroupMessage(group.group_id, '公告')
-  )
+  groups.map((group) => client.sendGroupMessage(group.group_id, '公告')),
 );
 
 // 串行发送（避免频繁）
 for (const group of groups) {
   await client.sendGroupMessage(group.group_id, '公告');
-  await new Promise(resolve => setTimeout(resolve, 1000)); // 延迟1秒
+  await new Promise((resolve) => setTimeout(resolve, 1000)); // 延迟1秒
 }
 ```
 

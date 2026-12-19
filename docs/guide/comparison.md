@@ -10,19 +10,19 @@ NapLink与其他NapCat/OneBot SDK的详细对比。
 
 ## 功能对比
 
-| 特性 | NapLink | node-napcat-ts | @onebots |
-|------|---------|---------------|----------|
-| TypeScript | ✅ | ✅ | ✅ |
-| 类型完整性 | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| API超时控制 | ✅ | ❌ | ✅ |
-| 指数退避重连 | ✅ | ❌ | ❌ |
-| 自动重试 | ✅ | ❌ | ❌ |
-| 结构化错误 | ✅ | ⭐⭐ | ⭐⭐⭐ |
-| 自定义Logger | ✅ | ❌ | ✅ |
-| 分级日志 | ✅ | ❌ | ⭐⭐ |
-| 事件系统 | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| 文档完善度 | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| 社区活跃度 | 🆕 | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| 特性         | NapLink    | node-napcat-ts | @onebots |
+| ------------ | ---------- | -------------- | -------- |
+| TypeScript   | ✅         | ✅             | ✅       |
+| 类型完整性   | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐     | ⭐⭐⭐⭐ |
+| API超时控制  | ✅         | ❌             | ✅       |
+| 指数退避重连 | ✅         | ❌             | ❌       |
+| 自动重试     | ✅         | ❌             | ❌       |
+| 结构化错误   | ✅         | ⭐⭐           | ⭐⭐⭐   |
+| 自定义Logger | ✅         | ❌             | ✅       |
+| 分级日志     | ✅         | ❌             | ⭐⭐     |
+| 事件系统     | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐     | ⭐⭐⭐⭐ |
+| 文档完善度   | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐       | ⭐⭐⭐⭐ |
+| 社区活跃度   | 🆕         | ⭐⭐⭐⭐       | ⭐⭐⭐⭐ |
 
 ## 详细对比
 
@@ -31,6 +31,7 @@ NapLink与其他NapCat/OneBot SDK的详细对比。
 **NapLink的优势**：
 
 1. **API超时控制**
+
 ```typescript
 // NapLink - 有超时保护
 await client.sendGroupMessage('123', 'Hi');  // 30秒超时
@@ -40,6 +41,7 @@ await client.send('send_group_msg', { ... });
 ```
 
 2. **指数退避重连**
+
 ```typescript
 // NapLink - 智能重连
 reconnect: {
@@ -57,6 +59,7 @@ reconnect: {
 ```
 
 3. **结构化错误**
+
 ```typescript
 // NapLink
 if (error instanceof ApiTimeoutError) {
@@ -93,11 +96,13 @@ if (error instanceof ApiTimeoutError) {
 ### 发送消息
 
 **NapLink**:
+
 ```typescript
 await client.sendGroupMessage('123456', '你好');
 ```
 
 **node-napcat-ts**:
+
 ```typescript
 await client.send('send_group_msg', {
   group_id: '123456',
@@ -106,6 +111,7 @@ await client.send('send_group_msg', {
 ```
 
 **@onebots**:
+
 ```typescript
 await client.sendMessage({
   message_type: 'group',
@@ -117,6 +123,7 @@ await client.sendMessage({
 ### 事件监听
 
 **NapLink**:
+
 ```typescript
 client.on('message.group', (data) => {
   console.log(data.raw_message);
@@ -124,6 +131,7 @@ client.on('message.group', (data) => {
 ```
 
 **node-napcat-ts**:
+
 ```typescript
 client.on('message.group', (data) => {
   console.log(data.raw_message);
@@ -133,6 +141,7 @@ client.on('message.group', (data) => {
 ## 选择建议
 
 ### 选择 NapLink，如果你：
+
 - ✅ 需要更完善的错误处理
 - ✅ 需要API超时控制
 - ✅ 想要更现代的架构
@@ -140,11 +149,13 @@ client.on('message.group', (data) => {
 - ✅ 愿意尝试新项目
 
 ### 选择 node-napcat-ts，如果你：
+
 - ✅ 需要经过广泛测试的SDK
 - ✅ 重视社区规模
 - ✅ 需要更多问题解决参考
 
 ### 选择 @onebots，如果你：
+
 - ✅ 需要支持多种OneBot实现
 - ✅ 需要官方协议实现
 - ✅ 追求协议标准化
@@ -156,6 +167,7 @@ client.on('message.group', (data) => {
 主要区别：
 
 1. **导入**
+
 ```typescript
 // 之前
 import { NCWebsocket } from 'node-napcat-ts';
@@ -165,6 +177,7 @@ import { NapLink } from 'naplink';
 ```
 
 2. **初始化**
+
 ```typescript
 // 之前
 const client = new NCWebsocket({
@@ -182,6 +195,7 @@ const client = new NapLink({
 ```
 
 3. **API调用**
+
 ```typescript
 // 之前
 await client.send('send_group_msg', {
@@ -195,18 +209,19 @@ await client.sendGroupMessage('123', 'Hi');
 
 ## 性能对比
 
-| 指标 | NapLink | node-napcat-ts |
-|------|---------|---------------|
-| 包大小 | ~100KB | ~100KB |
-| 依赖数量 | 1个 | 2个 |
-| 内存占用 | 低 | 低 |
-| 启动速度 | 快 | 快 |
+| 指标     | NapLink | node-napcat-ts |
+| -------- | ------- | -------------- |
+| 包大小   | ~100KB  | ~100KB         |
+| 依赖数量 | 1个     | 2个            |
+| 内存占用 | 低      | 低             |
+| 启动速度 | 快      | 快             |
 
 ## 总结
 
 NapLink = node-napcat-ts + 改进
 
 核心改进点：
+
 - ✅ API超时控制
 - ✅ 指数退避重连
 - ✅ 结构化错误

@@ -8,13 +8,13 @@ NapLink 定义了以下错误类型：
 
 ```typescript
 import {
-  NapLinkError,           // 基类
-  ConnectionError,        // 连接错误
-  ApiTimeoutError,        // API超时
-  ApiError,               // API调用失败
-  MaxReconnectAttemptsError,  // 重连超限
-  ConnectionClosedError,  // 连接关闭
-  InvalidConfigError,     // 无效配置
+  NapLinkError, // 基类
+  ConnectionError, // 连接错误
+  ApiTimeoutError, // API超时
+  ApiError, // API调用失败
+  MaxReconnectAttemptsError, // 重连超限
+  ConnectionClosedError, // 连接关闭
+  InvalidConfigError, // 无效配置
 } from 'naplink';
 ```
 
@@ -83,7 +83,7 @@ try {
     console.error('API 错误');
     console.error('返回码:', error.details.retcode);
     console.error('错误消息:', error.details.message);
-    
+
     // 根据返回码处理
     if (error.details.retcode === 100) {
       console.error('参数错误');
@@ -151,12 +151,12 @@ process.on('SIGTERM', async () => {
 function logError(error: Error) {
   const timestamp = new Date().toISOString();
   console.error(`[${timestamp}] 错误:`, error.message);
-  
+
   if (error instanceof NapLinkError) {
     console.error('错误代码:', error.code);
     console.error('详情:', error.details);
   }
-  
+
   console.error('堆栈:', error.stack);
 }
 

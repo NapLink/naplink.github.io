@@ -18,7 +18,7 @@ client.once('connect', () => {
 // 移除监听
 const handler = (data) => console.log(data);
 client.on('message', handler);
-client.off('message', handler);  // 移除
+client.off('message', handler); // 移除
 ```
 
 ## 事件层级
@@ -91,8 +91,10 @@ client.on('reconnecting', () => {
 
 ```typescript
 client.on('message.group', (data) => {
-  console.log(`[群${data.group_id}] ${data.sender.nickname}: ${data.raw_message}`);
-  
+  console.log(
+    `[群${data.group_id}] ${data.sender.nickname}: ${data.raw_message}`,
+  );
+
   // 消息内容
   console.log('消息ID:', data.message_id);
   console.log('发送者:', data.sender);
@@ -101,6 +103,7 @@ client.on('message.group', (data) => {
 ```
 
 **事件数据**：
+
 - `message_id` - 消息ID
 - `group_id` - 群号
 - `user_id` - 发送者QQ号
@@ -141,7 +144,7 @@ client.on('message_sent.group', (data) => {
 ```typescript
 client.on('notice.group_increase', (data) => {
   console.log(`${data.user_id} 加入了群 ${data.group_id}`);
-  
+
   // 欢迎新成员
   client.sendGroupMessage(data.group_id, `欢迎 @${data.user_id}`);
 });
@@ -178,7 +181,9 @@ client.on('notice.group_recall', (data) => {
 
 ```typescript
 client.on('notice.group_admin', (data) => {
-  console.log(`群 ${data.group_id} 管理员 ${data.sub_type === 'set' ? '被设置' : '被取消'}: ${data.user_id}`);
+  console.log(
+    `群 ${data.group_id} 管理员 ${data.sub_type === 'set' ? '被设置' : '被取消'}: ${data.user_id}`,
+  );
 });
 ```
 
@@ -189,7 +194,9 @@ client.on('notice.group_admin', (data) => {
 ```typescript
 client.on('notice.group_ban', (data) => {
   if (data.sub_type === 'ban') {
-    console.log(`群 ${data.group_id} 成员 ${data.user_id} 被禁言 ${data.duration}s`);
+    console.log(
+      `群 ${data.group_id} 成员 ${data.user_id} 被禁言 ${data.duration}s`,
+    );
   } else if (data.sub_type === 'lift_ban') {
     console.log(`群 ${data.group_id} 成员 ${data.user_id} 解除禁言`);
   }
@@ -202,7 +209,9 @@ client.on('notice.group_ban', (data) => {
 
 ```typescript
 client.on('notice.group_upload', (data) => {
-  console.log(`群 ${data.group_id} 上传文件: ${data.file.name} (${data.file.size} bytes)`);
+  console.log(
+    `群 ${data.group_id} 上传文件: ${data.file.name} (${data.file.size} bytes)`,
+  );
 });
 ```
 
@@ -254,7 +263,7 @@ client.on('notice.notify.gray_tip', (data) => {
 client.on('request.friend', async (data) => {
   console.log(`${data.user_id} 请求添加好友`);
   console.log('验证消息:', data.comment);
-  
+
   // 自动通过
   await client.handleFriendRequest(data.flag, true, '很高兴认识你');
 });
@@ -360,8 +369,8 @@ client.on('message.group', async (data) => {
 
 ```typescript
 const keywords = {
-  '你好': '你好呀！',
-  '再见': '再见👋',
+  你好: '你好呀！',
+  再见: '再见👋',
 };
 
 client.on('message.group', async (data) => {
@@ -383,7 +392,7 @@ client.on('message.group', async (data) => {
       await client.sendGroupMessage(data.group_id, '权限不足');
       return;
     }
-    
+
     // 执行管理员命令
   }
 });
@@ -396,9 +405,9 @@ client.on('message.group', async (data) => {
 client.on('message', async (data) => {
   const loginInfo = await client.getLoginInfo();
   if (data.user_id === loginInfo.user_id) {
-    return;  // 忽略
+    return; // 忽略
   }
-  
+
   // 处理其他人的消息
 });
 ```

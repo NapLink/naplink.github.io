@@ -10,6 +10,7 @@
 ## 安装
 
 ::: code-group
+
 ```bash [bun]
 bun add naplink
 ```
@@ -25,6 +26,7 @@ pnpm add naplink
 ```bash [yarn]
 yarn add naplink
 ```
+
 :::
 
 ## Hello World
@@ -37,15 +39,17 @@ import { NapLink } from 'naplink';
 // 创建客户端
 const client = new NapLink({
   connection: {
-    url: 'ws://localhost:3001',  // NapCat WebSocket 地址
-    token: 'your_token',          // 访问令牌（可选）
+    url: 'ws://localhost:3001', // NapCat WebSocket 地址
+    token: 'your_token', // 访问令牌（可选）
   },
 });
 
 // 监听群消息
 client.on('message.group', async (data) => {
-  console.log(`[群${data.group_id}] ${data.sender.nickname}: ${data.raw_message}`);
-  
+  console.log(
+    `[群${data.group_id}] ${data.sender.nickname}: ${data.raw_message}`,
+  );
+
   // 复读
   if (data.raw_message === '复读') {
     await client.sendGroupMessage(data.group_id, '复读');
@@ -136,9 +140,12 @@ const client = new NapLink({
 // 命令处理器
 const commands = {
   '/help': async (groupId: string) => {
-    await client.sendGroupMessage(groupId, '可用命令:\n/help - 帮助\n/ping - 测试');
+    await client.sendGroupMessage(
+      groupId,
+      '可用命令:\n/help - 帮助\n/ping - 测试',
+    );
   },
-  
+
   '/ping': async (groupId: string) => {
     const start = Date.now();
     await client.sendGroupMessage(groupId, 'Pong!');
@@ -150,7 +157,7 @@ const commands = {
 client.on('message.group', async (data) => {
   const message = data.raw_message.trim();
   const handler = commands[message as keyof typeof commands];
-  
+
   if (handler) {
     await handler(data.group_id);
   }
@@ -164,14 +171,9 @@ await client.connect();
 处理可能的错误：
 
 ```typescript
-import { 
-  NapLink, 
-  ConnectionError, 
-  ApiTimeoutError,
-  ApiError 
-} from 'naplink';
+import { NapLink, ConnectionError, ApiTimeoutError, ApiError } from 'naplink';
 
-const client = new NapLink({ /* ... */ });
+const client = new NapLink({/* ... */});
 
 try {
   await client.connect();
